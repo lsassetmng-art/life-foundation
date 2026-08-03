@@ -1,0 +1,42 @@
+:root {
+  --erp-bg: #f7f7f8;
+  --erp-card: #ffffff;
+  --erp-line: #d9dde3;
+  --erp-text: #1f2937;
+  --erp-muted: #667085;
+  --erp-strong: #111827;
+  --erp-focus: #1f4fd8;
+  --erp-good-bg: #e8f5ee;
+  --erp-warn-bg: #fff6df;
+  --erp-bad-bg: #fdecec;
+  --erp-neutral-bg: #eef2f7;
+}
+
+.erp-dense-shell {
+  min-height: 100vh;
+  background: var(--erp-bg);
+  color: var(--erp-text);
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+.erp-dense-card {
+  background: var(--erp-card);
+  border: 1px solid var(--erp-line);
+  border-radius: 14px;
+  box-shadow: 0 1px 2px rgba(16, 24, 40, 0.06);
+}
+
+.erp-dense-badge {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.erp-dense-badge.good { background: var(--erp-good-bg); }
+.erp-dense-badge.warn { background: var(--erp-warn-bg); }
+.erp-dense-badge.bad { background: var(--erp-bad-bg); }
+.erp-dense-badge.neutral { background: var(--erp-neutral-bg); }

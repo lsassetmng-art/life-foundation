@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>ERP 52.master-data UI Skeleton</title>
+  <link rel="stylesheet" href="/static/styles.css">
+  <link rel="stylesheet" href="/_commonos/theme/master-data-commonos-theme.css">
+</head>
+<body>
+  <div class="erp-dense-shell">
+    <header class="topbar" data-testid="topbar">
+      <div>
+        <p class="eyebrow">ERP / 52.master-data</p>
+        <h1>Master Data Foundation</h1>
+      </div>
+      <div class="guardrail" data-testid="guardrail">
+        <span>DB: DISABLED</span>
+        <span>DDL/RLS: NO</span>
+        <span>CommonOS: ERP Dense</span>
+      </div>
+    </header>
+
+    <main class="layout">
+      <aside class="side-nav erp-dense-card" data-testid="side-nav">
+        <button class="nav-button active" data-view="dashboard">Dashboard</button>
+        <button class="nav-button" data-view="business-partner">Business Partner</button>
+        <button class="nav-button" data-view="item-product">Item / Product</button>
+        <button class="nav-button" data-view="location">Location</button>
+        <button class="nav-button" data-view="organization">Organization</button>
+        <button class="nav-button" data-view="publication">Publication</button>
+        <button class="nav-button" data-view="impact">Impact Review</button>
+      </aside>
+
+      <section class="content">
+        <section class="summary-grid" data-testid="summary-grid">
+          <article class="erp-dense-card metric-card">
+            <span class="metric-label">V1 Domains</span>
+            <strong id="metric-domains">0</strong>
+          </article>
+          <article class="erp-dense-card metric-card">
+            <span class="metric-label">Publication Targets</span>
+            <strong id="metric-targets">0</strong>
+          </article>
+          <article class="erp-dense-card metric-card">
+            <span class="metric-label">Boundary</span>
+            <strong>52 owns identity</strong>
+          </article>
+        </section>
+
+        <section class="erp-dense-card toolbar" data-testid="toolbar">
+          <label>
+            Domain
+            <select id="domain-filter" data-testid="domain-filter">
+              <option value="all">All</option>
+              <option value="customer">Customer</option>
+              <option value="supplier">Supplier</option>
+              <option value="item">Item</option>
+              <option value="location">Location</option>
+              <option value="legal_entity">Legal Entity</option>
+            </select>
+          </label>
+          <label>
+            Search
+            <input id="search-input" data-testid="search-input" type="search" placeholder="code / name">
+          </label>
+          <button id="validate-button" data-testid="validate-button">Validate Draft Payload</button>
+        </section>
+
+        <section class="split">
+          <article class="erp-dense-card panel" data-testid="master-list-panel">
+            <div class="panel-head">
+              <h2>Master Records</h2>
+              <span class="panel-note">Mock UI / no DB</span>
+            </div>
+            <table class="dense-table" data-testid="master-table">
+              <thead>
+                <tr>
+                  <th>Domain</th>
+                  <th>Code</th>
+                  <th>Name</th>
+                  <th>Status</th>
+                  <th>Effective</th>
+                </tr>
+              </thead>
+              <tbody id="master-table-body"></tbody>
+            </table>
+          </article>
+
+          <article class="erp-dense-card panel" data-testid="detail-panel">
+            <div class="panel-head">
+              <h2>Detail / Lineage</h2>
+              <span id="detail-status" class="erp-dense-badge neutral">未選択</span>
+            </div>
+            <div id="detail-body" class="detail-body">
+              Select a row.
+            </div>
+          </article>
+        </section>
+
+        <section class="erp-dense-card panel" data-testid="publication-panel">
+          <div class="panel-head">
+            <h2>Publication / Acknowledgement</h2>
+            <span class="panel-note">Source modules acknowledge only; no source mutation</span>
+          </div>
+          <div id="publication-grid" class="ack-grid"></div>
+        </section>
+
+        <section class="erp-dense-card panel" data-testid="boundary-panel">
+          <div class="panel-head">
+            <h2>Boundary Rules</h2>
+          </div>
+          <ul id="boundary-list" class="boundary-list"></ul>
+        </section>
+
+        <section class="erp-dense-card panel" data-testid="validation-panel">
+          <div class="panel-head">
+            <h2>Validation Result</h2>
+          </div>
+          <pre id="validation-output">No validation executed.</pre>
+        </section>
+      </section>
+    </main>
+  </div>
+
+  <script type="module" src="/static/master-data-ui.js"></script>
+</body>
+</html>
